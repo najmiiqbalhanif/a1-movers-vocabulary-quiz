@@ -1,7 +1,9 @@
 import { Home } from "lucide-react";
 import { useState } from "react";
 import Button from "../components/Button.jsx";
+import MascotImage from "../components/MascotImage.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
+import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 export default function MultipleChoicePractice({ lesson, onHome, onComplete }) {
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -28,12 +30,13 @@ export default function MultipleChoicePractice({ lesson, onHome, onComplete }) {
   if (isFinished) {
     return (
       <main className="mx-auto grid min-h-screen w-full max-w-3xl place-items-center px-5 py-8">
-        <section className="w-full rounded-[2.5rem] bg-white p-8 text-center shadow-soft">
-          <div className="mx-auto grid size-36 place-items-center rounded-[2rem] bg-amber-100 text-7xl">
+        <section className="relative w-full rounded-[2.5rem] border-[4px] border-black bg-white p-8 text-center shadow-[8px_8px_0_#111]">
+          <MascotImage type="hanging" className="absolute -right-10 -top-16 w-36 rotate-12" />
+          <div className="mx-auto grid size-36 place-items-center rounded-[2rem] border-[3px] border-black bg-amber-100 text-7xl">
             ⭐
           </div>
-          <h1 className="mt-6 text-5xl font-black text-slate-900">Well done!</h1>
-          <p className="mt-3 text-xl font-bold text-slate-600">
+          <WorkbookTitle className="mt-6 text-6xl">Well done!</WorkbookTitle>
+          <p className="mt-3 text-2xl font-black text-slate-900">
             You finished Practice 1 for {lesson.title}.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -48,17 +51,21 @@ export default function MultipleChoicePractice({ lesson, onHome, onComplete }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-4xl items-center px-5 py-8">
-      <section className="w-full rounded-[2.5rem] bg-white/85 p-5 shadow-soft ring-1 ring-white sm:p-8">
+    <main className="mx-auto flex min-h-screen w-full max-w-5xl items-center px-5 py-8">
+      <section className="w-full bg-white p-2 sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Button variant="secondary" onClick={onHome}>
             <Home className="size-5" />
             Home
           </Button>
-          <span className={`rounded-full px-4 py-2 text-sm font-black ${lesson.accent}`}>
+          <span className="rounded-full border-[3px] border-black bg-white px-4 py-2 text-sm font-black text-purple-700 shadow-[4px_4px_0_#111]">
             Practice 1
           </span>
         </div>
+
+        <WorkbookTitle as="h1" className="text-5xl sm:text-7xl">Choose the word</WorkbookTitle>
+        <p className="mt-4 text-2xl font-black text-slate-950">Look at the picture. Which word is correct?</p>
+        <div className="workbook-divider my-6" />
 
         <ProgressBar
           current={questionIndex + 1}
@@ -67,12 +74,12 @@ export default function MultipleChoicePractice({ lesson, onHome, onComplete }) {
         />
 
         <div className="mt-8 text-center">
-          <div className={`mx-auto grid size-48 place-items-center rounded-[2rem] bg-gradient-to-br ${lesson.color} text-8xl shadow-lg sm:size-56 sm:text-9xl`}>
+          <div className={`mx-auto grid size-56 place-items-center rounded-[2rem] border-[4px] border-black bg-gradient-to-br ${lesson.color} text-8xl shadow-[8px_8px_0_#111] sm:size-64 sm:text-9xl`}>
             {question.visual}
           </div>
-          <h1 className="mt-6 text-3xl font-black text-slate-900 sm:text-4xl">
+          <h2 className="mt-8 text-4xl font-black text-slate-950">
             What is it?
-          </h1>
+          </h2>
         </div>
 
         <div className="choice-grid mt-8 grid gap-3">
@@ -84,9 +91,9 @@ export default function MultipleChoicePractice({ lesson, onHome, onComplete }) {
               <button
                 key={option}
                 onClick={() => handleAnswer(option)}
-                className={`min-h-16 rounded-3xl border-2 bg-white px-4 text-lg font-black text-slate-700 shadow-md transition hover:-translate-y-0.5 hover:border-indigo-300 ${
-                  isCorrectPick ? "border-emerald-400 bg-emerald-50 text-emerald-700" : ""
-                } ${isWrongPick ? "border-rose-400 bg-rose-50 text-rose-700" : "border-slate-100"}`}
+                className={`min-h-20 rounded-3xl border-[3px] bg-white px-4 text-2xl font-black text-slate-950 shadow-[5px_5px_0_#111] transition hover:-translate-y-0.5 ${
+                  isCorrectPick ? "border-emerald-500 bg-emerald-50 text-emerald-700" : ""
+                } ${isWrongPick ? "border-rose-500 bg-rose-50 text-rose-700" : "border-purple-400"}`}
               >
                 {option}
               </button>

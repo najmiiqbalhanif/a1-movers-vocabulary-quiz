@@ -1,19 +1,23 @@
 import { Home, RotateCcw, StepForward } from "lucide-react";
 import Button from "../components/Button.jsx";
+import MascotImage from "../components/MascotImage.jsx";
+import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 export default function CompletionPage({ playerName, lesson, isLastLesson, onHome, onNextLesson, onPlayAgain }) {
   return (
-    <main className="mx-auto grid min-h-screen w-full max-w-3xl place-items-center px-5 py-8">
-      <section className="w-full overflow-hidden rounded-[2.5rem] bg-white text-center shadow-soft ring-1 ring-white">
-        <div className={`grid min-h-56 place-items-center bg-gradient-to-br ${lesson.color} p-8`}>
-          <div className="rounded-[2rem] bg-white/85 px-6 py-5 text-6xl shadow-lg">
+    <main className="mx-auto grid min-h-screen w-full max-w-5xl place-items-center px-5 py-8">
+      <section className="relative w-full overflow-hidden rounded-[2.5rem] border-[4px] border-black bg-white text-center shadow-[8px_8px_0_#111]">
+        <MascotImage type="hanging" className="absolute -right-8 -top-10 w-40 rotate-12 sm:w-56" />
+        <div className="grid min-h-56 place-items-center bg-purple-50 p-8">
+          <WorkbookTitle className="text-6xl sm:text-8xl">Well done!</WorkbookTitle>
+          <div className="mt-6 rounded-[2rem] border-[3px] border-black bg-white px-6 py-5 text-5xl shadow-[5px_5px_0_#111] sm:text-6xl">
             ⭐⭐⭐⭐⭐
           </div>
         </div>
         <div className="p-8">
-          <h1 className="text-5xl font-black text-slate-900">Good job, {playerName}!</h1>
-          <p className="mt-4 text-2xl font-black text-amber-500">You got 5 stars!</p>
-          <p className="mt-2 text-lg font-bold text-slate-500">
+          <h1 className="text-5xl font-black text-slate-950">Good job, {playerName}!</h1>
+          <p className="mt-4 text-3xl font-black text-purple-600">You got 5 stars!</p>
+          <p className="mt-2 text-xl font-black text-slate-700">
             Lesson {lesson.id}: {lesson.title} is complete.
           </p>
 

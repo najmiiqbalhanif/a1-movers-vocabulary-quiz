@@ -1,41 +1,43 @@
 import { ArrowLeft, Gamepad2 } from "lucide-react";
 import Button from "../components/Button.jsx";
+import VocabularyLabel from "../components/VocabularyLabel.jsx";
+import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 export default function LessonIntro({ lesson, onBack, onStart }) {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-6xl items-center px-5 py-8">
-      <section className="w-full rounded-[2.5rem] bg-white/80 p-5 shadow-soft ring-1 ring-white sm:p-8">
+    <main className="mx-auto flex min-h-screen w-full max-w-7xl items-center px-5 py-8">
+      <section className="w-full bg-white p-2 sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Button variant="secondary" onClick={onBack}>
             <ArrowLeft className="size-5" />
             Home
           </Button>
-          <span className={`rounded-full px-4 py-2 text-base font-black ${lesson.accent}`}>
+          <span className="rounded-full border-[3px] border-black bg-white px-4 py-2 text-base font-black text-purple-700 shadow-[4px_4px_0_#111]">
             Lesson {lesson.id}
           </span>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className={`grid min-h-80 place-items-center rounded-[2rem] bg-gradient-to-br ${lesson.color} p-6 text-center`}>
-            <div className="grid size-48 place-items-center rounded-[2rem] bg-white/80 text-8xl shadow-lg sm:size-60 sm:text-9xl">
-              {lesson.illustration}
-            </div>
+        <div className="mb-5">
+          <WorkbookTitle className="text-5xl sm:text-7xl lg:text-8xl">{lesson.title}</WorkbookTitle>
+          <div className="workbook-divider mt-5" />
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start">
+          <div className="overflow-hidden rounded-[2rem] border-[4px] border-black bg-purple-50 shadow-[8px_8px_0_#111]">
+            {lesson.sceneImage ? (
+              <img src={lesson.sceneImage} alt="" className="h-full min-h-[24rem] w-full object-cover" />
+            ) : (
+              <div className={`grid min-h-[24rem] place-items-center bg-gradient-to-br ${lesson.color} text-9xl`}>
+                {lesson.illustration}
+              </div>
+            )}
           </div>
 
           <div>
-            <h1 className="text-5xl font-black leading-tight text-slate-900">{lesson.title}</h1>
-            <p className="mt-3 text-xl font-bold text-slate-600">{lesson.subtitle}</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <p className="text-3xl font-black leading-tight text-slate-950">{lesson.subtitle}</p>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {lesson.vocabulary.map((item) => (
-                <div
-                  key={item.word}
-                  className="flex items-center gap-3 rounded-3xl bg-white p-3 shadow-md ring-1 ring-slate-100"
-                >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-slate-50 text-3xl">
-                    {item.visual}
-                  </span>
-                  <span className="text-base font-black text-slate-700">{item.word}</span>
-                </div>
+                <VocabularyLabel key={item.word} visual={item.visual} word={item.word} />
               ))}
             </div>
             <Button onClick={onStart} className="mt-8 w-full sm:w-auto">

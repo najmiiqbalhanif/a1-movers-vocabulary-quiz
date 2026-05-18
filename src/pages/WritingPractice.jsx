@@ -1,7 +1,9 @@
 import { Home, Send } from "lucide-react";
 import { useState } from "react";
 import Button from "../components/Button.jsx";
+import MascotImage from "../components/MascotImage.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
+import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 function makeHint(answer) {
   return `${answer[0]}${"_".repeat(Math.max(answer.length - 1, 1))}`;
@@ -40,17 +42,20 @@ export default function WritingPractice({ lesson, onHome, onComplete }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-4xl items-center px-5 py-8">
-      <section className="w-full rounded-[2.5rem] bg-white/85 p-5 shadow-soft ring-1 ring-white sm:p-8">
+    <main className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 pb-36 pt-8">
+      <section className="w-full flex-1 bg-white p-2 sm:p-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Button variant="secondary" onClick={onHome}>
             <Home className="size-5" />
             Home
           </Button>
-          <span className={`rounded-full px-4 py-2 text-sm font-black ${lesson.accent}`}>
+          <span className="rounded-full border-[3px] border-black bg-white px-4 py-2 text-sm font-black text-purple-700 shadow-[4px_4px_0_#111]">
             Practice 2
           </span>
         </div>
+
+        <WorkbookTitle as="h1" className="text-5xl sm:text-7xl">Write the word</WorkbookTitle>
+        <div className="workbook-divider my-6" />
 
         <ProgressBar
           current={questionIndex + 1}
@@ -59,13 +64,10 @@ export default function WritingPractice({ lesson, onHome, onComplete }) {
         />
 
         <div className="mt-8 text-center">
-          <div className={`mx-auto grid size-48 place-items-center rounded-[2rem] bg-gradient-to-br ${lesson.color} text-8xl shadow-lg sm:size-56 sm:text-9xl`}>
+          <div className={`mx-auto grid size-60 place-items-center rounded-[2rem] border-[4px] border-black bg-gradient-to-br ${lesson.color} text-9xl shadow-[8px_8px_0_#111] sm:size-72`}>
             {question.visual}
           </div>
-          <h1 className="mt-6 text-3xl font-black text-slate-900 sm:text-4xl">
-            Write the word
-          </h1>
-          <p className="mt-3 text-3xl font-black tracking-[0.18em] text-indigo-600">
+          <p className="mt-8 text-4xl font-black text-purple-600 sm:text-5xl">
             {makeHint(question.answer)}
           </p>
         </div>
@@ -76,7 +78,7 @@ export default function WritingPractice({ lesson, onHome, onComplete }) {
             onChange={(event) => setAnswer(event.target.value)}
             placeholder="Type here"
             autoFocus
-            className="min-h-16 w-full rounded-3xl border-2 border-indigo-100 bg-white px-5 text-center text-2xl font-black text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+            className="answer-field min-h-16 w-full bg-purple-50 px-5 text-center text-3xl font-black text-slate-950 outline-none transition placeholder:text-slate-300 focus:bg-white"
           />
           <Button type="submit" disabled={!answer.trim()} className="mt-4 w-full">
             <Send className="size-5" />
@@ -93,6 +95,12 @@ export default function WritingPractice({ lesson, onHome, onComplete }) {
           {feedback}
         </p>
       </section>
+      <MascotImage type="peeking" className="absolute bottom-0 left-0 z-20 w-44 sm:w-64" />
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex min-h-28 items-center justify-center bg-[#0874b8] px-6 text-center text-3xl font-black text-white sm:text-5xl">
+        <span>
+          <strong>Practice 2:</strong> Write the word under the picture!
+        </span>
+      </div>
     </main>
   );
 }

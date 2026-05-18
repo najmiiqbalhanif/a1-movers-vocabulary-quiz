@@ -1,6 +1,8 @@
 import { RotateCcw, UserRound } from "lucide-react";
 import Button from "../components/Button.jsx";
 import LessonCard from "../components/LessonCard.jsx";
+import MascotImage from "../components/MascotImage.jsx";
+import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 export default function LessonSelection({
   playerName,
@@ -15,21 +17,23 @@ export default function LessonSelection({
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-7xl px-5 py-8">
-      <header className="mb-8 flex flex-col gap-4 rounded-[2rem] bg-white/80 p-5 shadow-soft ring-1 ring-white sm:flex-row sm:items-center sm:justify-between">
+      <header className="relative mb-10 overflow-hidden rounded-[2rem] bg-white p-5 sm:p-8">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-sm font-extrabold text-indigo-700">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border-[3px] border-black bg-white px-4 py-2 text-base font-black text-purple-700 shadow-[4px_4px_0_#111]">
             <UserRound className="size-4" />
             Hello, {playerName}
           </div>
-          <h1 className="text-4xl font-black text-slate-900 sm:text-5xl">Choose a Lesson</h1>
+          <WorkbookTitle className="text-5xl sm:text-7xl">Today, I will learn...</WorkbookTitle>
+          <div className="workbook-divider mt-5 max-w-4xl" />
         </div>
-        <Button variant="secondary" onClick={onReset} className="sm:self-end">
+        <MascotImage type="peeking" className="absolute -right-5 -top-5 hidden w-44 rotate-12 md:block" />
+        <Button variant="secondary" onClick={onReset} className="mt-6">
           <RotateCcw className="size-5" />
           Reset Progress
         </Button>
       </header>
 
-      <section className="grid gap-6 md:grid-cols-3">
+      <section className="grid gap-8 md:grid-cols-3">
         {lessons.map((lesson) => (
           <LessonCard
             key={lesson.id}

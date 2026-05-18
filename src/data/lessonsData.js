@@ -1,11 +1,12 @@
 export const lessonsData = [
   {
     id: 1,
-    title: "Favourite Toys",
-    subtitle: "Fun toys and characters",
+    title: "Favourite Toy Shop",
+    subtitle: "I can see...",
     color: "from-amber-300 to-orange-400",
     accent: "bg-amber-100 text-amber-800",
     illustration: "🧸",
+    sceneImage: "/assets/references/lesson-favourite-toy.png",
     vocabulary: [
       { word: "Panda", visual: "🐼" },
       { word: "Clown", visual: "🤡" },
@@ -37,6 +38,7 @@ export const lessonsData = [
     color: "from-sky-300 to-cyan-500",
     accent: "bg-sky-100 text-sky-800",
     illustration: "🌈",
+    sceneImage: "/assets/references/lesson-dreaming-of-holiday.png",
     vocabulary: [
       { word: "Sunny", visual: "☀️" },
       { word: "Rainy", visual: "🌧️" },
@@ -68,6 +70,7 @@ export const lessonsData = [
     color: "from-emerald-300 to-teal-500",
     accent: "bg-emerald-100 text-emerald-800",
     illustration: "🏙️",
+    sceneImage: "/assets/references/lesson-the-party.png",
     vocabulary: [
       { word: "School", visual: "🏫" },
       { word: "Park", visual: "🌳" },
