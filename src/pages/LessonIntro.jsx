@@ -34,7 +34,9 @@ export default function LessonIntro({ lesson, onBack, onStart }) {
           </div>
 
           <div>
-            <p className="text-3xl font-black leading-tight text-slate-950">{lesson.subtitle}</p>
+            <p className="text-3xl font-black leading-tight text-slate-950">
+              {lesson.vocabularyHeading || lesson.subtitle}
+            </p>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {lesson.vocabulary.map((item) => (
                 <VocabularyLabel key={item.word} visual={item.visual} word={item.word} />

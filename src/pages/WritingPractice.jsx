@@ -6,7 +6,7 @@ import ProgressBar from "../components/ProgressBar.jsx";
 import WorkbookTitle from "../components/WorkbookTitle.jsx";
 
 function makeHint(answer) {
-  return `${answer[0]}${"_".repeat(Math.max(answer.length - 1, 1))}`;
+  return `${answer[0].toUpperCase()}${"_".repeat(Math.max(answer.length - 1, 1))}`;
 }
 
 function normalizeAnswer(value) {
